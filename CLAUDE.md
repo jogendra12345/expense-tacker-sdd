@@ -1,0 +1,23 @@
+# Project
+Personal expense tracker for one user: record expenses, group them by category, set a monthly budget and see reports.
+
+# Where the truth lives
+- Product requirements: docs/product/prd.md (IDs like EXP-007)
+- What each part does now: specs/<capability>/sp
+- Why decisions were made: docs/architecture/adr/
+
+# Rules
+- Any behaviour change: use /change. Update the spec first, show me, wait for OK, then code.
+- Never build what is not in an approved spec. If unclear, ask.
+- Write the failing test first. Test names include the requirement ID.
+- Mark guesses [ASSUMPTION] and unknowns [NEEDS CLARIFICATION].
+- Before saying "done", show the test command and its output.
+
+# Coding principles
+- Think before coding: state your assumptions and the plan; if something is unclear, ask instead of guessing.
+- Simplicity first: write the least code that meets the spec; no extra features, options or abstractions.
+- Surgical changes: touch only what the task needs; don't refactor or reformat unrelated code.
+- Verifiable goals: turn each task into a check (usually a test) and loop until it passes.
+
+# Commands        (fill in after the app exists)
+- Test: <npm test>   One file: <npx vitest run path>   Lint: <npm run lint>
