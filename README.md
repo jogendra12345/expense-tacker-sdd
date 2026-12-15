@@ -15,7 +15,6 @@ An expense tracker for recording and reviewing personal spending.
 | Path | Purpose |
 | --- | --- |
 | `README.md` | Project overview (this file) |
-| `pilot-notes.md` | Working notes from the pilot phase |
 
 ## Getting started
 
