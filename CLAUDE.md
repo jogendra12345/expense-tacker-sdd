@@ -3,7 +3,7 @@ Personal expense tracker for one user: record expenses, group them by category, 
 
 # Where the truth lives
 - Product requirements: docs/product/prd.md (IDs like EXP-007)
-- What each part does now: specs/<capability>/sp
+- What each part does now: specs/<capability>/spec.md
 - Why decisions were made: docs/architecture/adr/
 
 # Rules
