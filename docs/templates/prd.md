@@ -1,5 +1,6 @@
 # PRD: <app name>
 Source: docs/product/vision.md
+Capability prefixes: <XXX> (<Capability name>), ...
 ## Roles
 ## <Capability name>   (prefix <XXX>)
 - <XXX>-001 As a <role>, I want <goal> so that <reason>.
