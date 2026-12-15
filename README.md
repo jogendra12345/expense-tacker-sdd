@@ -2,7 +2,7 @@
 
 A personal expense tracker for a single user: record expenses, group them by category, set a monthly budget and see reports.
 
-> **Status:** Setup. No application code yet; requirements and specs come first.
+> **Status:** In development. Sign-up (AUTH-001, FAM-001, BUD-001) is built; see `specs/`.
 
 ## How this project works
 
@@ -33,4 +33,18 @@ git clone https://github.com/jogendra12345/expense-tacker-sdd.git
 cd expense-tacker-sdd
 ```
 
-Build, test and lint commands will be added once the app exists.
+Needs Node.js 24 and Docker (for the test database).
+
+```bash
+npm install
+npm run db:test:up   # start PostgreSQL for tests on localhost:54329 (once)
+npm test             # all tests; wipes and rebuilds the test database (TEST_DATABASE_URL, never DATABASE_URL)
+npm run dev          # run the app; set DATABASE_URL to a PostgreSQL database with the migrations applied
+```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run db:generate` | Create a migration in `drizzle/` after changing `src/data/schema.ts` |
+| `npm run db:test:down` | Remove the test database container |
+
+The data model is described in `docs/architecture/data-model.md`.

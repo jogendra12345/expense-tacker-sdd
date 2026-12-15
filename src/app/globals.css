@@ -1,0 +1,269 @@
+/* Visual concept: the bahi-khata — the red cloth-bound ledger Indian households keep their hisaab in.
+   One bold element (the red cover with its turmeric stitching); everything else is a quiet ledger page. */
+
+:root {
+  --bahi-red: #9b1c1f;
+  --bahi-red-deep: #7a1417;
+  --thread: #e3a21a;
+  --page: #ffffff;
+  --ink: #22304a;
+  --ink-muted: #5d6679;
+  --margin-rose: #e9a3a3;
+  --error: #b3261e;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.375rem;
+  --step-3: 2.25rem;
+  --step-5: clamp(2.75rem, 2rem + 3.5vw, 4.25rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  line-height: 1.1;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--thread);
+  outline-offset: 3px;
+}
+
+/* ---------- The book: cover + page ---------- */
+
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: 100dvh;
+}
+
+.cover {
+  position: relative;
+  background: var(--bahi-red);
+  color: #fff;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+/* The turmeric stitching along the binding edge. */
+.cover::after {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  right: 1.1rem;
+  border-right: 3px dashed var(--thread);
+}
+
+.cover-title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  line-height: 1.05;
+  font-size: var(--step-5);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  max-width: 9ch;
+}
+
+.cover-line {
+  margin: 1.25rem 0 0;
+  font-size: var(--step-1);
+  max-width: 22ch;
+  color: #f6dcdc;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 6vw, 6rem);
+}
+
+/* The ledger's ruled margin: a double rose line. */
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(0.75rem, 2.5vw, 2.25rem);
+  width: 5px;
+  border-left: 1px solid var(--margin-rose);
+  border-right: 1px solid var(--margin-rose);
+}
+
+.page-inner {
+  width: 100%;
+  max-width: 27rem;
+}
+
+.page-title {
+  font-size: var(--step-3);
+  font-weight: 700;
+  color: var(--bahi-red);
+}
+
+.lede {
+  margin: 0.75rem 0 2.25rem;
+  color: var(--ink-muted);
+  max-width: 38ch;
+}
+
+/* ---------- Form: fields are ruled ledger lines ---------- */
+
+.form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.field {
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: var(--step--1);
+  color: var(--ink);
+}
+
+.field input {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  padding: 0.4rem 0 0.35rem;
+  width: 100%;
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--thread);
+  box-shadow: 0 2px 0 0 var(--thread);
+}
+
+.field input[aria-invalid="true"] {
+  border-bottom-color: var(--error);
+}
+
+.field-error {
+  color: var(--error);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.button {
+  justify-self: start;
+  margin-top: 0.75rem;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--step-1);
+  font-weight: 700;
+  color: #fff;
+  background: var(--bahi-red);
+  border: 0;
+  border-radius: 6px;
+  padding: 0.55rem 2rem 0.45rem;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.button:hover {
+  background: var(--bahi-red-deep);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- Home: the closed book ---------- */
+
+.closed-book {
+  min-height: 100dvh;
+}
+
+.closed-book .cover {
+  min-height: 100dvh;
+  justify-content: center;
+  padding-inline: clamp(2rem, 10vw, 9rem);
+}
+
+.closed-book .cover-title {
+  max-width: 12ch;
+}
+
+/* ---------- Small screens: the cover becomes a band on top ---------- */
+
+@media (max-width: 760px) {
+  .book {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .cover {
+    padding: 2rem 1.5rem 2.5rem;
+  }
+
+  .book .cover-title {
+    font-size: 2.25rem;
+    max-width: none;
+  }
+
+  .book .cover::after {
+    top: auto;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.9rem;
+    border-right: 0;
+    border-bottom: 3px dashed var(--thread);
+  }
+
+  .cover-line {
+    margin-top: 0.5rem;
+  }
+
+  .page {
+    align-items: flex-start;
+    padding: 2rem 1.5rem 3rem 2.5rem;
+  }
+
+  .page::before {
+    left: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

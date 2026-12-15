@@ -31,7 +31,7 @@ Option 1: **our own email/password sign-in with database-backed sessions.**
 - **Sign-up (AUTH-001, FAM-001, FAM-003):**
   - Checks the name, email format and password length (at least 8 characters), and says which field is wrong.
   - If the email is already used, the sign-up is refused and the message says so. **Accepted:** this reveals at sign-up that an account exists, as AUTH-001 requires. NFR-S5 covers sign-in only.
-  - On success, the user is signed in. [ASSUMPTION] The PRD does not say this; confirm in specs/auth/spec.md.
+  - On success, the user is signed in. Confirmed by the user on 2026-12-15 (specs/auth/spec.md, CHG-001).
 - **Sessions (AUTH-002, AUTH-003, NFR-S3):**
   - A session token is 32 random bytes from a secure random source.
   - It is sent in a cookie with `HttpOnly; Secure; SameSite=Lax; Path=/`.
