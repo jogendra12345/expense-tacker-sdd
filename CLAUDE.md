@@ -20,5 +20,5 @@ Family expense tracker: each family member has their own login, plus a combined 
 - Surgical changes: touch only what the task needs; don't refactor or reformat unrelated code.
 - Verifiable goals: turn each task into a check (usually a test) and loop until it passes.
 
-# Commands        (fill in after the app exists)
-- Test: <npm test>   One file: <npx vitest run path>   Lint: <npm run lint>
+# Commands
+- Test: `npm test` (needs `npm run db:test:up` once; Docker)   One file: `npx vitest run <path>`   Type check: `npx tsc --noEmit`   Lint: not set up yet
