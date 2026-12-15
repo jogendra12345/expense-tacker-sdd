@@ -1,5 +1,5 @@
 # Project
-Personal expense tracker for one user: record expenses, group them by category, set a monthly budget and see reports.
+Family expense tracker: each family member has their own login, plus a combined family view. Record expenses, group them by category, set a monthly family budget and see reports.
 
 # Where the truth lives
 - Product requirements: docs/product/prd.md (IDs like EXP-007)
