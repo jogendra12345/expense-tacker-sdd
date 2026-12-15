@@ -25,5 +25,5 @@ Implement AUTH-001 (sign up) and FAM-001 (a new family is created on sign-up wit
 ## Proof
 - `npm test` → Test Files 5 passed (5), Tests 48 passed (48)
 - `npx tsc --noEmit` → no errors; `npx next build` → compiled, `/sign-up` route built
-- Pull request: not opened yet
+- Pull request: https://github.com/jogendra12345/expense-tacker-sdd/pull/5
 - Follow-ups (not in this change): ADR-0012 CI gates (type check, gitleaks, npm audit); ADR-0005 lint rule; /security-review
