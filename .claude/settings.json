@@ -6,6 +6,7 @@
       "Read(./secrets/**)"
     ],
     "ask": [
+      "Bash(git push)",
       "Bash(git push *)",
       "Bash(gh pr merge *)",
       "Bash(gh release *)"
