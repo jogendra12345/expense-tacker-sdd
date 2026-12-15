@@ -36,3 +36,6 @@ coverage/
 
 # Personal notes
 pilot-notes.md
+
+# Skill symlinks created locally by `npx skills` (real files are in .agents/skills/)
+.claude/skills/skill-creator
