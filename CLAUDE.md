@@ -12,8 +12,9 @@ Personal expense tracker for one user: record expenses, group them by category, 
 - Write the failing test first. Test names include the requirement ID.
 - Mark guesses [ASSUMPTION] and unknowns [NEEDS CLARIFICATION].
 - Before saying "done", show the test command and its output.
+- Use only this repo's SDD setup (/change, /adr, specs/, docs/). Do not install or use OpenSpec, Spec Kit or other SDD frameworks.
 
-# Coding principles
+# Coding principles (from Karpathy skills, github.com/forrestchang/andrej-karpathy-skills)
 - Think before coding: state your assumptions and the plan; if something is unclear, ask instead of guessing.
 - Simplicity first: write the least code that meets the spec; no extra features, options or abstractions.
 - Surgical changes: touch only what the task needs; don't refactor or reformat unrelated code.
